@@ -46,5 +46,28 @@
         <script src="js/editer.js"></script>
     </div>
 
+    <div class="at-timeline">
+        <div class="at-info">
+            <div>Tempo <b>♩=120</b></div>
+            <div>Key <b>C Major</b></div>
+            <div>Tuning <b>E A D G B E</b></div>
+        </div>
+
+        <div class="at-player">
+            <button id="playBtn">▶</button>
+            <span id="currentTime">00:00</span>
+            <div class="timeline-wrapper">
+                <div class="section-markers">
+                    <span style="left:0%">Intro</span>
+                    <span style="left:28%">Verse</span>
+                    <span style="left:62%">Solo</span>
+                    <span style="left:88%">Outro</span>
+                </div>
+                <input type="range" id="timeline" min="0" max="1000" value="0">
+            </div>
+            <span id="endTime">00:00</span>
+    </div>
+</div>
+
 </body>
 </html> 

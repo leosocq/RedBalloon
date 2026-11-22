@@ -8,49 +8,106 @@ const state = {
     mute: false,
 };
 
-function initPlayer(){    
+function formatTime(ms)
+{
+    const totalSeconds = Math.floor(ms / 1000);
+    const minutes = Math.floor(totalSeconds / 60);
+    const seconds = totalSeconds % 60;
+    return (String(minutes).padStart(2, "0") + ":" + String(seconds).padStart(2, "0"));
+}
+
+function updateTimelineColor(timeline)
+{
+    const percent = (timeline.value - timeline.min) / (timeline.max - timeline.min) * 100;
+    timeline.style.background =`linear-gradient(to right, #ff2929 0%, #ff2929 ${percent}%, #cfd6df ${percent}%, #cfd6df 100%)`;
+}
+
+function initTimeline(score){
+    const timeline = document.getElementById("timeline");
+    const currentTime = document.getElementById("currentTime");
+    const endTime = document.getElementById("endTime");
+    api.playerPositionChanged.on(e => {
+        timeline.max = e.endTime;
+        timeline.value = e.currentTime;
+        currentTime.textContent = formatTime(e.currentTime);
+        endTime.textContent = formatTime(e.endTime);
+        updateTimelineColor(timeline);
+    });
+    timeline.addEventListener("input", () => {
+        api.timePosition = Number(timeline.value);
+        updateTimelineColor(timeline);
+    });
+    loadSections(score);
+}
+
+function loadSections(score)
+{
+    const sections = document.querySelector('.section-markers');
+    sections.replaceChildren();
+
+    const section_length = score.masterBars.length
+
+    for (let i = 0 ; i<section_length ; i++)
+    {  
+        if (score.masterBars[i].section){
+            const span = document.createElement('span');
+            span.textContent = score.masterBars[i].section.text;
+            span.style.left = 6 + (88*i)/section_length + "%";
+            sections.appendChild(span);
+        }
+    }
+}
+
+function initPlayer(firstLaunch, score){    
 
     // liste des chansons
-    for (let i = 0; i < songs.length; i++)
-        songList(i);
+    if (firstLaunch){
+        for (let i = 0; i < songs.length; i++)
+            songList(i);
+    }
 
     // liste de pistes
     state.track = loadedScore.tracks[document.getElementById("track-select").value];
     api.renderTracks([state.track]);
 
     // changement de piste
-    document.getElementById("track-select").addEventListener("change", (e) => 
-        { trackChange(e.target.value); }
-    );
+    if (firstLaunch){
+        document.getElementById("track-select").addEventListener("change", (e) => 
+            { trackChange(e.target.value); }
+        );
 
-    // changement de chanson
-    document.getElementById("song-select").addEventListener("change", (e) => 
-        { songChange(e.target.value); }
-    );
-    document.getElementById("song-select").value = localStorage.getItem("song");
+        // changement de chanson
+        document.getElementById("song-select").addEventListener("change", (e) => 
+            { songChange(e.target.value); }
+        );
+        document.getElementById("song-select").value = localStorage.getItem("song");
 
-    // solo & mute
-    document.getElementById("solo").addEventListener("click", buttonSolo);
-    document.getElementById("mute").addEventListener("click", buttonMute);
+        // solo & mute
+        document.getElementById("solo").addEventListener("click", buttonSolo);
+        document.getElementById("mute").addEventListener("click", buttonMute);
+        
+        // si bouton play pressé
+        state.playButton.addEventListener("click", buttonPlay);
+        document.getElementById("playBtn").addEventListener("click", buttonPlay);
+
+        // si bouton espace pressé
+        document.addEventListener("keydown", (e) => {
+            if (e.code === "Space"){
+                e.preventDefault(); // évite le scroll de la page
+                buttonPlay();
+            }
+        });
     
-    // si bouton play pressé
-    state.playButton.addEventListener("click", buttonPlay);
+        // se déconnecter:
+        const isMobile = window.innerWidth < 768;
 
-    // si bouton espace pressé
-    document.addEventListener("keydown", (e) => {
-        if (e.code === "Space"){
-            e.preventDefault(); // évite le scroll de la page
-            buttonPlay();
-        }
-    });
+        if (isMobile)  document.getElementById("logout").textContent = "➜]";
+        else  document.getElementById("logout").textContent = "Déconnexion";
 
-    // se déconnecter:
-    const isMobile = window.innerWidth < 768;
+        document.getElementById("logout").addEventListener("click", logOut);
+    }
 
-    if (isMobile)  document.getElementById("logout").textContent = "➜]";
-    else  document.getElementById("logout").textContent = "Déconnexion";
-
-    document.getElementById("logout").addEventListener("click", logOut);
+    initTimeline(score);
 };
 
 // listes de différentes chansons
@@ -87,6 +144,7 @@ function songChange(target){
     loadSong(target);
     state.isPlaying = false;
     state.playButton.textContent = "▶";
+    document.getElementById("playBtn").textContent = "▶";
     localStorage.setItem("song", target);
     api.changeTrackMute([state.track], false);
     api.changeTrackSolo([state.track], false);
@@ -128,10 +186,15 @@ function buttonMute(){
 function buttonPlay(){
     api.playPause();
     state.isPlaying = !state.isPlaying;
-    if (state.isPlaying)
+    if (state.isPlaying){
         state.playButton.textContent =  "⏸";
-    else
+        document.getElementById("playBtn").textContent =  "⏸";
+    }
+    else{
         state.playButton.textContent = "▶";
+        document.getElementById("playBtn").textContent =  "▶";
+    }
+
 }
 
 function logOut(){
@@ -139,6 +202,7 @@ function logOut(){
         api.playPause();
         state.isPlaying = false;
         state.playButton.textContent = "▶";
+        document.getElementById("playBtn").textContent =  "▶";
     }
     localStorage.removeItem("authenticated");
     document.getElementById("remember").checked = false;

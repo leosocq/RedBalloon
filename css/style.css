@@ -111,6 +111,87 @@ select:focus {
     z-index: 1;
 }
 
+.at-timeline {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+
+    z-index: 1000;
+    background:#eef1f5;
+    border-top:1px solid #d7dbe2;
+    padding:8px;
+    display:flex;
+    gap:20px;
+    align-items:center;
+    font-family:Segoe UI,sans-serif;
+}
+
+.at-info {
+    min-width:180px;
+    font-size:12px;
+    color:#555;
+}
+
+.at-info div {
+    margin-bottom:4px;
+}
+
+.at-player {
+    flex:1;
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+#playBtn{
+    width:38px;
+    height:38px;
+    border:none;
+    border-radius:50%;
+    cursor:pointer;
+}
+
+.timeline-wrapper{
+    flex:1;
+    position:relative;
+}
+
+.section-markers {
+  position: relative;
+  height: 30px;
+}
+
+.section-markers span {
+  position: absolute;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.section-markers span::after {
+  content: "";
+  width: 2px;
+  height: 10px;  
+  background-color: #333; 
+  margin-top: 3px; 
+}
+
+#timeline{
+    width:90%;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    background: #cfd6df;
+    border-radius: 999px;
+}
+
+#endTime {
+    margin-right: 50px;
+}
+
 @media (max-width: 768px) {
     .top-bar {
         flex-wrap: wrap;
@@ -128,5 +209,8 @@ select:focus {
         margin: 0;
         padding: 5px;
         padding-top: 103px;
+    }
+    .at-timeline {
+        display: none;
     }
 }

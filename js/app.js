@@ -51,11 +51,10 @@ function loadTracks(score)
     select.value = trackIndex;
     state.track = score.tracks[trackIndex];
     api.renderTracks([state.track]);
-    
-    if (firstLaunch){
-        initPlayer();
+    initPlayer(firstLaunch, score);
+    if (firstLaunch)
         firstLaunch = false
-    }
+    //console.log(score);
     /*const note =
     api.score.tracks[0]
        .staves[0]
@@ -78,4 +77,6 @@ function loadTracks(score)
 
     console.log(note);
 });*/
+    
+    //const infos = document.querySelectorAll('.at-info b');
 }
