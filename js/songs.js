@@ -65,4 +65,9 @@ const songs = [
         file: "songs/en_cours/scream_for_the_heart.gp",
         category: "En cours"
     },
+    {   
+        name: "Idée Baptiste",
+        file: "songs/en_cours/idee_baptiste.gp",
+        category: "En cours"
+    },
 ];
