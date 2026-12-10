@@ -31,6 +31,12 @@ const songs = [
     },
 
     {   
+        name: "COMPO METAL",
+        file: "songs/en_cours/COMPO METAL.gp",
+        category: "En cours"
+    },
+
+    {   
         name: "Métaphores",
         file: "songs/en_cours/métaphores.gp",
         category: "En cours"
