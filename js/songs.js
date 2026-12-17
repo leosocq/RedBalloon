@@ -32,13 +32,13 @@ const songs = [
 
     {   
         name: "Killer",
-        file: "songs/en_cours/Killer.gp",
+        file: "songs/en_cours/killer.gp",
         category: "En cours"
     },
 
     {   
         name: "Sister",
-        file: "songs/en_cours/Sister.gp",
+        file: "songs/en_cours/sister.gp",
         category: "En cours"
     },
 

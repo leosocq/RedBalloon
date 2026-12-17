@@ -4,9 +4,11 @@ if (localStorage.getItem("authenticated") === "true") {
     loginScreen.style.display = "none";
     app.style.display = "block";
 
-    if (localStorage.getItem("song") != null)
-        if (!loadSong(localStorage.getItem("song")))
+    oldFile = localStorage.getItem("song");
+    if (oldFile){
+        if (!loadSong(oldFile))
             loadSong(songs[0].file);
+    }
     else
         loadSong(songs[0].file);
 }
