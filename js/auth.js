@@ -4,13 +4,20 @@ if (localStorage.getItem("authenticated") === "true") {
     loginScreen.style.display = "none";
     app.style.display = "block";
 
-    oldFile = localStorage.getItem("song");
-    if (oldFile){
-        if (!loadSong(oldFile))
+     oldFile = localStorage.getItem("song");
+
+        find = false;
+        for (let i = 0 ; !find && i<songs.length ; i++){
+            if (songs[i].file == oldFile){
+                find = true;
+                break;
+            }
+        }
+
+        if (find && oldFile)
+            loadSong(oldFile);
+        else
             loadSong(songs[0].file);
-    }
-    else
-        loadSong(songs[0].file);
 }
 else {
     loginScreen.style.display = "block";
@@ -32,8 +39,19 @@ function checkLogin()
         localStorage.setItem("authenticated", "true");
         loginScreen.style.display = "none";
         app.style.display = "block";
-        if (localStorage.getItem("song") != null)
-            loadSong(localStorage.getItem("song"));
+
+        oldFile = localStorage.getItem("song");
+
+        find = false;
+        for (let i = 0 ; !find && i<songs.length ; i++){
+            if (songs[i].file == oldFile){
+                find = true;
+                break;
+            }
+        }
+
+        if (find && oldFile)
+            loadSong(oldFile);
         else
             loadSong(songs[0].file);
         if (!document.getElementById("remember").checked)
