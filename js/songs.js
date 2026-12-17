@@ -31,8 +31,14 @@ const songs = [
     },
 
     {   
-        name: "COMPO METAL",
-        file: "songs/en_cours/COMPO METAL.gp",
+        name: "Killer",
+        file: "songs/en_cours/Killer.gp",
+        category: "En cours"
+    },
+
+    {   
+        name: "Sister",
+        file: "songs/en_cours/Sister.gp",
         category: "En cours"
     },
 
@@ -57,12 +63,6 @@ const songs = [
     {   
         name: "My Shadow",
         file: "songs/en_cours/my_shadow.gp",
-        category: "En cours"
-    },
-
-    {   
-        name: "Emptri",
-        file: "songs/en_cours/emptri.gp",
         category: "En cours"
     },
 
