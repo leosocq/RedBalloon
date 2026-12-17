@@ -23,10 +23,14 @@ function loadSong(songFile)
                 [alphaTab.NotationElement.ScoreMusic, false] ])
             },
             player: { enablePlayer: true, soundFont: "CrazySoundFont2.sf2" },
-            cursor: { followCursor: true, autoScroll: true }
+            cursor: { followCursor: true, autoScroll: true },
+            core: { includeNoteBounds: true }
         }
     );
+    api.error.on(error => { return false; });
     api.scoreLoaded.on(score => { loadTracks(score); } );
+    api.error.on(error => { return false; });
+    return true;
 }
 
 function loadTracks(score)
@@ -95,7 +99,6 @@ function loadTracks(score)
         "6": "F# / D#m",
         "7": "C# / A#m"
     };
-    const notes = [ "C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B" ];
 
     const infos = document.querySelectorAll('.at-info b');
     infos[0].textContent = "♩=" + score.masterBars[0].tempoAutomations[0].value;
