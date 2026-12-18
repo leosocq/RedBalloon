@@ -80,7 +80,11 @@ function initPlayer(firstLaunch, score){
         document.getElementById("song-select").addEventListener("change", (e) => 
             { songChange(e.target.value); }
         );
-        document.getElementById("song-select").value = localStorage.getItem("song");
+        curSong = localStorage.getItem("song");
+        if (curSong)
+            document.getElementById("song-select").value = curSong;
+        else
+            document.getElementById("song-select").value = songs[0].file;
 
         // solo & mute
         document.getElementById("solo").addEventListener("click", buttonSolo);
@@ -204,8 +208,11 @@ function logOut(){
         state.playButton.textContent = "▶";
         document.getElementById("playBtn").textContent =  "▶";
     }
-    localStorage.removeItem("authenticated");
+    localStorage.setItem("remember", "false");
+    localStorage.removeItem("song");
+    localStorage.removeItem("track");
     document.getElementById("remember").checked = false;
     loginScreen.style.display = "block";
     app.style.display = "none";
+    
 }

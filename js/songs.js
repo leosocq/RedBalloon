@@ -1,4 +1,7 @@
 // liste des chansons
+const version = "1.0";
+console.log("Red Balloon version: " + version);
+
 const songs = [
     {
         name: "Fly Away",
