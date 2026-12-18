@@ -97,8 +97,8 @@ function buttonPlay(){
 }
 
 const instruments = [
-    'url("RedBalloon//icons/mic.svg")', 
-    'url("RedBalloon//icons/guitar.svg")', 
-    'url("RedBalloon//icons/guitar.svg")', 
-    'url("RedBalloon//icons/guitar.svg")', 
-    'url("RedBalloon//icons/drum.svg")']
+    'url("RedBalloon/icons/mic.svg")', 
+    'url("RedBalloon/icons/guitar.svg")', 
+    'url("RedBalloon/icons/guitar.svg")', 
+    'url("RedBalloon/icons/guitar.svg")', 
+    'url("RedBalloon/icons/drum.svg")']
