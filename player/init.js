@@ -1,6 +1,6 @@
 
 if (localStorage.getItem("remember") === "false" && !sessionStorage.getItem("connected"))
-    window.location.href = "../connexion.html";
+    window.location.replace("connexion.html");
 
 oldFile = localStorage.getItem("song");
 find = false;
