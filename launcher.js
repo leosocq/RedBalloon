@@ -6,6 +6,6 @@ cur_version = localStorage.getItem("version")
         localStorage.setItem("version", version);
     }
     if (localStorage.getItem("remember") === "true")
-        window.location.href = "player.html";
+        window.location.replace("player.html");
     else
-        window.location.href = "connexion.html";
+        window.location.replace("connexion.html");
