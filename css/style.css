@@ -1,8 +1,12 @@
 body {
-    font-family: Berlin Sans FB Demi, sans-serif;
-    background-color: rgb(34, 34, 34);
+    font-family: "Trebuchet MS", sans-serif;
+    background-color: #16181A;
     margin: 0;
     text-align: center;
+}
+
+button, select, option, input {
+    font-family: inherit;
 }
 
 .header {
@@ -13,16 +17,16 @@ body {
 }
 
 .header h1 {
+    font-family: "Berlin Sans FB Demi", sans-serif;
     margin: 0;
     padding: 20px;
-    background: #222;
     color: white;
 }
 
 .top-bar {
     position: sticky;
     top: 0;
-    background: #222;
+    background: #16181A;
     color: white;
     padding: 10px;
     display: flex;
@@ -41,30 +45,40 @@ body {
     border-bottom: 1px solid #ddd;
 }
 
-
 #login-screen {
     color: white;
     align-items: center;
 }
 
 button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
     padding: 8px 15px;
     border: none;
-    border-radius: 5px;
-    background: rgb(198, 40, 40);;
+    border-radius: 8px;
+    background: rgb(198, 40, 40);
     color: white;
     cursor: pointer;
-    
+    transition: 0.2s;
+    font-size: 15px;
 }
 
 button:hover {
-    background: rgb(255, 41, 41);;
+    background: rgb(255, 41, 41);
     transform: translateY(-3px);
-    border-color: rgba(198,40,40,0.5);
 }
 
 button.active {
-    background: rgb(134, 26, 26);;
+    background: rgb(134, 26, 26);
+}
+
+button img {
+    width: 20px;
+    height: 20px;
+    filter: brightness(0) invert(1);
+    flex-shrink: 0;
 }
 
 select {
@@ -78,6 +92,7 @@ select {
     border-radius: 12px;
     box-shadow: 0 3px 10px rgba(0,0,0,0.25);
     text-align: center;
+    font-size: 15px;
 }
 
 select:hover {
@@ -91,13 +106,27 @@ select:focus {
     box-shadow: 0 0 8px rgba(198,40,40,0.5);
 }
 
+#song-select {
+    background-image: url("../icons/notes.svg");
+    background-repeat: no-repeat;
+    background-position: 12px center;
+    background-size: 20px;
+    padding-left: 30px;
+}
+
+#track-select {
+    background-image: url("../icons/user.svg");
+    background-repeat: no-repeat;
+    background-position: 12px center;
+    background-size: 20px;
+    padding-left: 30px;
+}
+
 #tablature {
     margin: 20px;
-    padding: 20px;
-    background: white;
+    background: #F7F5F4;
     border-radius: 10px;
-    box-shadow: 0 0 15px rgba(0,0,0,0.1);
-    padding-top: 103px;
+    padding-top: 13px;
 }
 
 #tablature .at-cursor-bar {
@@ -109,108 +138,4 @@ select:focus {
     background-color: rgba(255,0,0,255);
     width: 10px;
     z-index: 1;
-}
-
-.at-timeline {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-
-    z-index: 1000;
-    background:#eef1f5;
-    border-top:1px solid #d7dbe2;
-    padding:8px;
-    display:flex;
-    gap:20px;
-    align-items:center;
-    font-family:Segoe UI,sans-serif;
-}
-
-.at-info {
-    min-width:180px;
-    font-size:12px;
-    color:#555;
-}
-
-.at-info div {
-    margin-bottom:4px;
-}
-
-.at-player {
-    flex:1;
-    display:flex;
-    align-items:center;
-    gap:12px;
-}
-
-#playBtn{
-    width:38px;
-    height:38px;
-    border:none;
-    border-radius:50%;
-    cursor:pointer;
-}
-
-.timeline-wrapper{
-    flex:1;
-    position:relative;
-}
-
-.section-markers {
-  position: relative;
-  height: 30px;
-}
-
-.section-markers span {
-  position: absolute;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  white-space: nowrap;
-}
-
-.section-markers span::after {
-  content: "";
-  width: 2px;
-  height: 10px;  
-  background-color: #333; 
-  margin-top: 3px; 
-}
-
-#timeline{
-    width:90%;
-    -webkit-appearance: none;
-    appearance: none;
-    height: 4px;
-    background: #cfd6df;
-    border-radius: 999px;
-}
-
-#endTime {
-    margin-right: 50px;
-}
-
-@media (max-width: 768px) {
-    .top-bar {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 8px;
-    }
-    .header {
-        justify-content: space-between;
-        font-size: 0.8rem;
-    }
-    select {
-        min-width: 45vw;
-    }
-    #tablature {
-        margin: 0;
-        padding: 5px;
-        padding-top: 103px;
-    }
-    .at-timeline {
-        display: none;
-    }
 }

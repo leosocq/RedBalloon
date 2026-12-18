@@ -1,15 +1,12 @@
 //python -m http.server 8000
 
-// installer l'api alphatabet récupérer la tab
 let api = null;
 let firstLaunch = true;
 function loadSong(songFile)
 {
     if (api)
         api.destroy?.();
-
     const isMobile = window.innerWidth < 768;
-
     api = new alphaTab.AlphaTabApi(document.getElementById("tablature"),
         {
             file: songFile,
@@ -22,7 +19,7 @@ function loadSong(songFile)
                 [alphaTab.NotationElement.ScoreWords, false],
                 [alphaTab.NotationElement.ScoreMusic, false] ])
             },
-            player: { enablePlayer: true, soundFont: "CrazySoundFont2.sf2" },
+            player: { enablePlayer: true, scrollOffsetY: -200, soundFont: "CrazySoundFont2.sf2" },
             cursor: { followCursor: true, autoScroll: true },
             core: { includeNoteBounds: true }
         }
@@ -48,7 +45,7 @@ function loadTracks(score)
     });
 
     let trackIndex = Number(localStorage.getItem("track")) || 0;
-    // si la nouvelle chanson a moins de pistes
+    
     if (trackIndex >= score.tracks.length)
         trackIndex = 0;
 
@@ -59,29 +56,6 @@ function loadTracks(score)
     if (firstLaunch)
         firstLaunch = false
 
-    //console.log(score);
-    /*const note =
-    api.score.tracks[0]
-       .staves[0]
-       .bars[10]
-       .voices[0]
-       .beats[2]
-       .notes[0];
-    note.fret = 7;
-    api.renderTracks([state.track]);
-    exportGP();*/
-
-    /*api.scoreLoaded.on(score => {
-    const note =
-        score.tracks[1]
-             .staves[0]
-             .bars[14]
-             .voices[0]
-             .beats[0]
-             .notes[0];
-
-    console.log(note);
-});*/
     const keys = {
         "-7": "Cb / Abm",
         "-6": "Gb / Ebm",

@@ -1,0 +1,51 @@
+@media (max-width: 768px) {
+    .top-bar {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+    .header {
+        justify-content: space-between;
+        font-size: 0.8rem;
+    }
+    select {
+        min-width: 45vw;
+    }
+    #tablature {
+        margin: 0;
+        padding-top: 13px;
+    }
+    .at-timeline {
+        display: none;
+    }
+    .top-bar {
+        position: fixed;
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        box-sizing: border-box;
+        border-top: 1px solid #444;
+        padding-bottom: calc(20px + env(safe-area-inset-bottom));
+        display: flex;
+        justify-content: space-around;
+        gap: 8px;
+        border-top-left-radius: 18px;
+        border-top-right-radius: 18px;
+    }
+
+    label {
+        display: None;
+    }
+
+    body {
+        padding-bottom: 100px;
+    }
+    
+    #play           { order: 2; }
+    #song-select    { order: 4; }
+    #track-select   { order: 5; }
+    #solo           { order: 3; }
+    #mute           { order: 1; }
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="icons/icon.ico">
+    <title>Red Balloon</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/timeline.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <script src="https://cdn.jsdelivr.net/npm/@coderline/alphatab/dist/alphaTab.js"></script>
+</head>
+
+<body>
+    <div class="header">
+        <label></label>
+        <h1>Red Balloon</h1>
+        <button id="logout"><img src="icons/log-out.svg" alt=""><span>Déconnexion</span></button>
+    </div>
+
+    <div id="app">
+        <div class="top-bar">
+            <select id="song-select"><img src="icons/notes.svg" alt=""></select>
+            <select id="track-select"><img src="icons/user.svg" alt=""></select>
+            <button id="play"><img src="icons/play.svg" alt=""></button>
+            <button id="solo"><img src="icons/headphones.svg" alt="">Solo</button>
+            <button id="mute"><img src="icons/mute.svg" alt="">Mute</button>
+        </div>
+
+        <div id="tablature"></div>
+        <script src="songs.js"></script>
+        <script src="player/player.js"></script>
+        <script src="player/load_song.js"></script>
+        <script src="player/timeline.js"></script>
+        <script src="player/init.js"></script>
+    </div>
+
+    <div class="at-timeline">
+        <div class="at-info">
+            <div>Tempo <b>♩=</b></div>
+            <div>Key <b></b></div>
+        </div>
+
+        <div class="at-player">
+            <button id="playBtn">▶</button>
+            <span id="currentTime">00:00</span>
+            <div class="timeline-wrapper">
+                <div class="section-markers">
+                    <span style="left:0%"></span>
+                </div>
+                <input type="range" id="timeline" min="0" max="1000" value="0">
+            </div>
+            <span id="endTime">00:00</span>
+    </div>
+</div>
+
+</body>
+</html> 
