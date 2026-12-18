@@ -81,5 +81,5 @@ function logOut(){
     localStorage.setItem("remember", "false");
     localStorage.removeItem("song");
     localStorage.removeItem("track");
-    window.location.href = "RedBalloon/connexion.html";
+    window.location.replace("connexion.html");
 }
