@@ -8,4 +8,4 @@ cur_version = localStorage.getItem("version")
     if (localStorage.getItem("remember") === "true")
         window.location.href = "player.html";
     else
-        window.location.href = "connexion.html";
+        window.location.href = "RedBalloon/connexion.html";
